@@ -10,3 +10,14 @@ The source directory was [lower-bound-lean](https://github.com/math-optimization
 `Solution.lean` gives new witnesses, eight kernel-checked loss matrices, the resulting inequalities and the final comparison. `Growth.lean` connects the supremum with the ordinary limit. The project configuration uses the earlier dependency revisions and updates the package name in the lockfile. The original challenge template is outside the proof and is omitted.
 
 The Python discovery and replay code, method note, and verification records accompany the new proof. The original work and this adaptation used AI assistance. The entire adaptation is available under the same license. The material is provided without warranty.
+
+## Version 2
+
+Version 2 adapts [v1](https://github.com/deletfsi/cap-set-growth-constant/tree/9ec6ab64b0dc072205dbf4f0bcfd67527def1a12/versions/v1), under the same CC BY-NC-SA 4.0 license. The inherited formalization and the changes listed for v1 remain in effect. Relative to v1, 18 of 22 modules in `CapSetLowerBound/` are byte-identical. The four changes are as follows.
+
+- `WindowDPAndMatching.lean` introduces the matching on 10 positions, proves equality of the packed lookup and the list, checks the counts at two ranks, and adapts the prefix and synchronization proofs.
+- `PreAcceptSoundAndEta.lean` uses the new window, distinguishes the three-pivot case, and proves the larger uniform acceptance bound.
+- `BinGLFullRankAndS1.lean` sets that parameter in the mathematical statement.
+- `WeightsAndStepMatrix.lean` updates the corresponding two-sided fixed-point bounds.
+
+The version includes its own search, numerical witnesses, independent verification programs, theorem, audit and verification record. The v1 scoring method and convergence proof remain unchanged. The comparison with the more recent reference commit is numerical. The source attribution above still identifies the original adaptation.
