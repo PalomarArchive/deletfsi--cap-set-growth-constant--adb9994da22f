@@ -1,6 +1,9 @@
 name = "CapSetLowerBound"
 version = "1.0.0"
-defaultTargets = ["Solution"]
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+Elab.async = false
 
 [[require]]
 name = "mathlib"
@@ -11,8 +14,10 @@ rev = "v4.36.0"
 name = "CapSetLowerBound"
 
 [[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
 name = "Growth"
 
 [[lean_lib]]
 name = "Solution"
-leanOptions = {Elab.async = false}

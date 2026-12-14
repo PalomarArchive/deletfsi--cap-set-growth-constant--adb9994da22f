@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: Reweighted 28-step walks give a cap set growth lower bound of 2.22967576593
+  description: Let r(n) be the largest size of a subset of the n-dimensional vector space over the
+    field of three elements in which every zero-sum triple is diagonal. The sequence r(n)^(1/n)
+    converges to its supremum over positive dimensions. This limit is at least 2.22967576593, strictly
+    above the comparison value 2.22967366751.
+  authors:
+  - name: WU
+    github: deletfsi
+  responsible_maintainers:
+  - name: WU
+    github: deletfsi
+  license: CC-BY-NC-SA-4.0
+repository:
+  role: substantive-development
+sources:
+- title: Cap set growth constant, WU v1
+  authors:
+  - name: WU
+    github: deletfsi
+  id: https://github.com/deletfsi/cap-set-growth-constant/tree/9ec6ab64b0dc072205dbf4f0bcfd67527def1a12/versions/v1
+  location: METHOD.md and Solution.lean
+  type: research note
+  relationship: formalizes
+  note: This snapshot uses the author’s proof at the pinned release.
+  license: CC-BY-NC-SA-4.0
+- title: A Constructive Lower Bound for the Growth Constant of Ternary Cap Sets
+  authors:
+  - name: ZeHua Lu
+  id: https://arxiv.org/abs/2611.30110
+  type: preprint
+  relationship: adapts
+  note: Two-colour gluing, cone filling and the spectral framework.
+- title: The cap set constant, problem 4a
+  id: https://teorth.github.io/optimizationproblems/constants/4a.html
+  type: web page
+  relationship: background
+related_formalizations:
+- id: https://github.com/math-optimization-problems/c4a-cap-set-constant/tree/ed2d37c4b7e28f88e3c1242acb6db4d3c2bd34d4/lower-bound-lean
+  relationship: Underlying Lean formalization of the 28-step method, adapted under CC BY-NC-SA 4.0.
+    See NOTICE.md for changes.
+- id: https://github.com/deletfsi/cap-set-growth-constant/tree/9ec6ab64b0dc072205dbf4f0bcfd67527def1a12/versions/v1
+  relationship: Original v1 development and proof of convergence reproduced here with an independent
+    statement.
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05D05
+  - 05B25
+status:
+  scope: Let r(n) be the largest size of a subset of the n-dimensional vector space over the field
+    of three elements in which every zero-sum triple is diagonal. The sequence r(n)^(1/n) converges
+    to its supremum over positive dimensions. This limit is at least 2.22967576593, strictly above
+    the comparison value 2.22967366751.
+  main_results:
+  - declaration: C4aCapSet.growth_v1
+    file: Solution.lean
+    comparator_config: cap-v1.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: AI-assisted mathematical exploration, certificate generation, proof development,
+      replay scripts, documentation and preparation of the comparison files.
+  notes: WU directs the research and maintains the development. Precise model revisions and aggregate
+    costs for the source research are not recorded. No model output serves as a proof oracle.
+fidelity:
+  divergences: This verification addresses the v1 construction and its growth theorem. It makes
+    no assertion of optimality and uses no later WU bound.
+review:
+  status: self-assessed
+  notes: The original v1 release has a numerical replay by A. Canli and an automated Lean replay
+    by Will Kirschenman. See https://github.com/teorth/optimizationproblems/pull/737#issuecomment-7657300007
+    and https://github.com/teorth/optimizationproblems/pull/737#issuecomment-7679431957. The reports
+    describe different checks. No human review of this comparison snapshot is claimed.
