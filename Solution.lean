@@ -160,4 +160,9 @@ theorem growth_v2 :
 theorem strict_v2 : (222967738322 / 100000000000 : ℝ) < capSetConstant :=
   lt_of_lt_of_le (by norm_num) lower_v2
 
+
+/-- The earlier numerical lower bound, here deduced from the stronger theorem. -/
+theorem old_bound_v1 : (222967576593 / 100000000000 : ℝ) ≤ capSetConstant :=
+  le_trans (by norm_num) lower_v2
+
 end C4aCapSet
